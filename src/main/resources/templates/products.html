@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en" xmlns:th="https://www.thymeleaf.com">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <title>E-Commerce Store</title>
+
+    <style>
+<!--        /* Flexbox layout to keep footer at the bottom */-->
+<!--        html, body {-->
+<!--            height: 100%;-->
+<!--            margin: 0;-->
+<!--            display: flex;-->
+<!--            flex-direction: column;-->
+<!--        }-->
+
+        .btn-black {
+            background-color: black;
+            color: white;
+        }
+
+        .btn-black:hover {
+            background-color: black;
+            color: white;
+            border: 1px solid black;
+        }
+
+
+        /* Add padding, border, and hover effects for the table */
+        .table {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .table-hover tbody tr:hover {
+            background-color: #f0f0f0;
+        }
+
+        .table thead {
+            background-color: #343a40;
+            color: white;
+        }
+
+<!--        /* Initially hide footer */-->
+<!--        footer {-->
+<!--            display: none;-->
+<!--        }-->
+
+        /* Footer should become visible when scrolled to the bottom */
+        .footer-visible {
+            display: block !important;
+        }
+    </style>
+
+</head>
+
+<body>
+<nav class="navbar navbar-expand-lg navbar-light bg-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="/">
+            <img src="/images/logo.jpg" alt="Logo" width="100" height="50" class="d-inline-block align-text-top">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+                <a class="nav-link text-white" href="/login">Admin</a>
+            </li>
+        </ul>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto"></ul>
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link text-white" th:href="@{/login}" href="#">Logout</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <a th:href="@{/admin/products/add}" style="margin: 20px 0px" class="btn btn-black text-white">Add Product</a>
+
+    <!-- Table Styling -->
+    <table class="table table-striped table-hover" style="border:1px solid black;">
+        <thead class="thead-dark bg-dark text-white">
+        <tr>
+            <th scope="col">Serial Number</th>
+            <th scope="col">Product Name</th>
+            <th scope="col">Category</th>
+            <th scope="col">Image</th>
+            <th scope="col">Delete</th>
+            <th scope="col">Update</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="product, iStat : ${products}">
+            <th scope="row" th:text="${iStat.index + 1}">1</th>
+            <td th:text="${product.name}">Product Name</td>
+            <td th:text="${product.category.name}">Category Name</td>
+            <td><img src="" height="100px" width="100px"  th:src="@{${'/productImages/' + product.imageName}}"></td>
+
+            <!-- Black Background and White Text for Buttons -->
+            <td><a href="" th:href="@{/admin/product/delete/{id}(id=${product.id})}" class="btn btn-black text-white">Delete</a></td>
+            <td><a th:href="@{/admin/product/update/{id}(id=${product.id})}" class="btn btn-black text-white">Update</a></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+
+<!-- Footer -->
+<footer class="bg-dark text-white text-center text-lg-start mt-5">
+    <div class="container p-4">
+        <div class="row">
+            <div class="col-lg-4 col-md-6 mb-4 mb-md-0">
+                <h5 class="text-uppercase">About Us</h5>
+                <p>We are an e-commerce platform dedicated to providing the best products for all your needs. From electronics to fashion, home decor, and beauty products, we have it all.</p>
+            </div>
+
+            <div class="col-lg-4 col-md-6 mb-4 mb-md-0">
+                <h5 class="text-uppercase">Customer Service</h5>
+                <ul class="list-unstyled mb-0">
+                    <li><a href="#!" class="text-white">Contact Us</a></li>
+                    <li><a href="#!" class="text-white">Return Policy</a></li>
+                    <li><a href="#!" class="text-white">Shipping Information</a></li>
+                    <li><a href="#!" class="text-white">FAQ</a></li>
+                </ul>
+            </div>
+
+            <div class="col-lg-4 col-md-6 mb-4 mb-md-0">
+                <h5 class="text-uppercase">Follow Us</h5>
+                <ul class="list-unstyled mb-0">
+                    <li><a href="#!" class="text-white"><i class="fab fa-facebook-f"></i> Facebook</a></li>
+                    <li><a href="#!" class="text-white"><i class="fab fa-instagram"></i> Instagram</a></li>
+                    <li><a href="#!" class="text-white"><i class="fab fa-twitter"></i> Twitter</a></li>
+                    <li><a href="#!" class="text-white"><i class="fab fa-linkedin"></i> LinkedIn</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center p-3" style="background-color: rgba(0, 0, 0, 0.2);">
+        &copy; 2024 E-Commerce Store. All Rights Reserved.
+    </div>
+</footer>
+
+<!-- Bootstrap JS and dependencies -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+<!-- Font Awesome Icons -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/js/all.min.js"></script>
+
+</body>
+</html>
